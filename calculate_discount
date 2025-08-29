@@ -1,0 +1,92 @@
+# Discount Calculator
+
+def calculate_discount(price, discount_percent):
+    """
+    Calculate the final price after applying a discount.
+    
+    Args:
+        price (float): The original price of the item
+        discount_percent (float): The discount percentage
+    
+    Returns:
+        float: The final price after discount (if applicable) or original price
+    """
+    # Check if discount is 20% or higher
+    if discount_percent >= 20:
+        # Calculate discount amount
+        discount_amount = price * (discount_percent / 100)
+        # Calculate final price after discount
+        final_price = price - discount_amount
+        return final_price
+    else:
+        # Return original price if discount is less than 20%
+        return price
+
+def main():
+    """Main function to handle user input and display results."""
+    print("=== Discount Calculator ===")
+    print("Note: Discount is only applied if it's 20% or higher\n")
+    
+    try:
+        # Prompt user for original price
+        price = float(input("Enter the original price of the item: $"))
+        
+        # Validate price is positive
+        if price < 0:
+            print("Error: Price cannot be negative!")
+            return
+        
+        # Prompt user for discount percentage
+        discount_percent = float(input("Enter the discount percentage: "))
+        
+        # Validate discount percentage
+        if discount_percent < 0:
+            print("Error: Discount percentage cannot be negative!")
+            return
+        
+        # Calculate the final price using the function
+        final_price = calculate_discount(price, discount_percent)
+        
+        # Display results
+        print("\n--- Results ---")
+        print(f"Original price: ${price:.2f}")
+        print(f"Discount percentage: {discount_percent:.1f}%")
+        
+        if discount_percent >= 20:
+            discount_amount = price - final_price
+            print(f"Discount applied: ${discount_amount:.2f}")
+            print(f"Final price after discount: ${final_price:.2f}")
+            print(f"You saved: ${discount_amount:.2f}")
+        else:
+            print("No discount applied (discount must be 20% or higher)")
+            print(f"Final price: ${final_price:.2f}")
+            
+    except ValueError:
+        print("Error: Please enter valid numbers for price and discount percentage.")
+    except Exception as e:
+        print(f"An unexpected error occurred: {e}")
+
+# Test the function with some examples
+def test_function():
+    """Test the calculate_discount function with example values."""
+    print("\n=== Function Tests ===")
+    
+    test_cases = [
+        (100, 25),   # Should apply discount
+        (50, 15),    # Should not apply discount
+        (200, 30),   # Should apply discount
+        (75, 10),    # Should not apply discount
+        (120, 20)    # Should apply discount (exactly 20%)
+    ]
+    
+    for price, discount in test_cases:
+        result = calculate_discount(price, discount)
+        status = "applied" if discount >= 20 else "not applied"
+        print(f"Price: ${price}, Discount: {discount}% → Final: ${result:.2f} (Discount {status})")
+
+# Run the program
+if __name__ == "__main__":
+    main()
+    
+    # Uncomment the line below to run tests
+    # test_function()
